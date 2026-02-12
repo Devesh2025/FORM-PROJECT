@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Examination Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.4;
+            color: #007bff;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            color:black;
+        }
+
+        .university-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .exam-details {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .candidate-copy {
+            font-style: italic;
+            font-size: 12px;
+            float: right;
+        }
+
+        .main-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .left-section {
+            flex: 2;
+        }
+
+        .right-section {
+            flex: 1;
+            text-align: center;
+        }
+
+        .photo-box {
+            border: 2px solid #333;
+            width: 120px;
+            height: 140px;
+            margin: 0 auto 10px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            background-image: url("\WhatsApp Image 2025-09-18 at 12.30.30_517d259c.jpg") ;
+            background-position: center;
+            background-size: 120%;
+            
+        }
+
+        .signature-box {
+            border: 1px solid #333;
+            width: 120px;
+            height: 40px;
+            margin: 0 auto;
+            background: white;
+            background-image: url("\WhatsApp Image 2025-09-18 at 12.51.35_d08b15f0.jpg");
+            background-position: center;
+            background-size: 107%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 4px 6px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .section-header {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px;
+            border: 2px solid #333;
+            margin: 15px 0 5px 0;
+        }
+
+        .input-field {
+            border: none;
+            background: transparent;
+            width: 100%;
+            padding: 2px;
+            font-size: 12px;
+        }
+
+        .input-field:focus {
+            outline: 1px solid #007bff;
+            background: #f8f9fa;
+        }
+
+        .barcode {
+            width: 100px;
+            height: 30px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30"><g fill="black"><rect x="2" y="2" width="2" height="26"/><rect x="6" y="2" width="1" height="26"/><rect x="9" y="2" width="3" height="26"/><rect x="14" y="2" width="1" height="26"/><rect x="17" y="2" width="2" height="26"/><rect x="21" y="2" width="1" height="26"/><rect x="24" y="2" width="2" height="26"/><rect x="28" y="2" width="1" height="26"/><rect x="31" y="2" width="3" height="26"/><rect x="36" y="2" width="1" height="26"/><rect x="39" y="2" width="2" height="26"/><rect x="43" y="2" width="1" height="26"/><rect x="46" y="2" width="2" height="26"/><rect x="50" y="2" width="3" height="26"/><rect x="55" y="2" width="1" height="26"/><rect x="58" y="2" width="2" height="26"/><rect x="62" y="2" width="1" height="26"/><rect x="65" y="2" width="3" height="26"/><rect x="70" y="2" width="1" height="26"/><rect x="73" y="2" width="2" height="26"/><rect x="77" y="2" width="1" height="26"/><rect x="80" y="2" width="2" height="26"/><rect x="84" y="2" width="3" height="26"/><rect x="89" y="2" width="1" height="26"/><rect x="92" y="2" width="2" height="26"/><rect x="96" y="2" width="2" height="26"/></g></svg>') no-repeat;
+            background-size: contain;
+        }
+
+        .subjects-table th {
+            background-color: #d0d0d0;
+            font-size: 11px;
+        }
+
+        .subjects-table td {
+            font-size: 11px;
+        }
+
+        .payment-table {
+            margin-bottom: 20px;
+        }
+
+        .verification-number {
+            width: 150px;
+            text-align: right;
+        }
+
+        .stamp-area {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            width: 80px;
+            height: 60px;
+            border: 1px dashed #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #666;
+            background: rgba(255,255,255,0.9);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .form-container {
+                box-shadow: none;
+                max-width: none;
+            }
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+            gap: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="header">
+            <div class="image">
+                <img src="\mgkvp logo.webp" alt="University Logo" style="height: 60px;">
+            </div>
+            <div class="university-name">Mahatma Gandhi Kashi Vidyapith, Varanasi</div>
+            <div class="exam-details">EXAMINATION 2025-26</div>
+            <div class="exam-details">B.C.A.-YEAR-3-SEM-5 [U.G. Semester (Regular) Odd]</div>
+            <div class="candidate-copy">( Candidate Copy )</div>
+        </div>
+
+        <div class="main-section">
+            <div class="left-section">
+                <table>
+                    <tr>
+                        <th>Exam Form #</th>
+                        <td><input type="text" class="input-field" value="240062650"></td>
+                        <th class="verification-number">Verification #</th>
+                        <td><input type="text" class="input-field" value="******"></td>
+                    </tr>
+                    <tr>
+                        <th>Roll Number:</th>
+                        <td><input type="text" class="input-field" value="1232440702"></td>
+                        <th>Enrollment No.:</th>
+                        <td><input type="text" class="input-field" value="KA2K24/123407072"></td>
+                        <th>RegNo:</th>
+                        <td><input type="text" class="input-field" value="******"></td>
+                    </tr>
+                    <tr>
+                        <th>College Name:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="[0123] DR. GHANSHYAM SINGH SNATKOTTAR MAHAVIDYALAYA, SOYEPUR..."></td>
+                    </tr>
+                    <tr>
+                        <th>Course/Class:</th>
+                        <td><input type="text" class="input-field" value="B.C.A.-YEAR-3-SEM-5"></td>
+                        <td colspan="4" style="position: relative;">
+                            <div class="barcode"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Student Type:</th>
+                        <td><input type="text" class="input-field" value="U.G. Semester (Regular) Odd"></td>
+                        <td colspan="4"></td>
+                    </tr>
+                    <tr>
+                        <th>Caste/Category:</th>
+                        <td><input type="text" class="input-field" value="Unreserved/General"></td>
+                        <th>Sub-Category</th>
+                        <td><input type="text" class="input-field" value="Not Applicable"></td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th>Gender:</th>
+                        <td><input type="text" class="input-field" value="Male"></td>
+                        <th>Date of Birth:</th>
+                        <td><input type="text" class="input-field" value="11-Sep-2003"></td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th>Nationality:</th>
+                        <td><input type="text" class="input-field" value="Indian"></td>
+                        <th>Religion:</th>
+                        <td><input type="text" class="input-field" value="Hindu"></td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <th>Student Name:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="DEVESH SINGH"></td>
+                    </tr>
+                    <tr>
+                        <th>Father Name:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="DHARMENDRA PRATAP SINGH"></td>
+                    </tr>
+                    <tr>
+                        <th>Mother Name:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="BEENU SINGH"></td>
+                    </tr>
+                    <tr>
+                        <th>Mobile:</th>
+                        <td><input type="text" class="input-field" value="94XXXXX353"></td>
+                        <th>Email:</th>
+                        <td colspan="3"><input type="text" class="input-field" value="sin*****@gm***.com"></td>
+                    </tr>
+                    <tr>
+                        <th>Perm. Address:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="Tadi cholapur varanasi, Varanasi, Varanasi, Uttar Pradesh-221101"></td>
+                    </tr>
+                    <tr>
+                        <th>Corr. Address:</th>
+                        <td colspan="5"><input type="text" class="input-field" value="Tadi cholapur varanasi, Varanasi, Varanasi, Uttar Pradesh-221101"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="right-section">
+                <div class="photo-box">
+                    Student Photo
+                </div>
+                <div style="font-size: 12px; margin-bottom: 10px;">Student Signature</div>
+                <div class="signature-box"></div>
+            </div>
+        </div>
+
+        <div class="section-header">Qualifying Examination Details</div>
+        <table>
+            <tr>
+                <th>Course/Class</th>
+                <th>Exam/Board/University</th>
+                <th>A.B.C. ID.:</th>
+                <th>335747292170</th>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="B.C.A.-YEAR-3-SEM-5"></td>
+                <td><input type="text" class="input-field" value="MGKVP"></td>
+                <th>Roll No.</th>
+                <th>Year</th>
+                <th>M.Obt.</th>
+                <th>Max.</th>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><input type="text" class="input-field" value="1232440702"></td>
+                <td><input type="text" class="input-field" value="2025"></td>
+                <td><input type="text" class="input-field" value="1"></td>
+                <td><input type="text" class="input-field" value="1"></td>
+            </tr>
+            <tr>
+                <th>Migr./T.C. Attached:</th>
+                <td><input type="text" class="input-field" value="No"></td>
+                <th>Certificate No.:</th>
+                <td><input type="text" class="input-field"></td>
+                <th>Issued on:</th>
+                <td><input type="text" class="input-field"></td>
+            </tr>
+        </table>
+
+        <div class="section-header">Payment Details</div>
+        <table class="payment-table">
+            <tr>
+                <th>Payment Status</th>
+                <th>Paid On</th>
+                <th>Payment Reference</th>
+                <th>Paid Amount</th>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field"></td>
+                <td><input type="text" class="input-field" value="18-Sept-25 11:31:00"></td>
+                <td><input type="text" class="input-field" value="BY COLLEGE"></td>
+                <td><input type="text" class="input-field" value="1200"></td>
+            </tr>
+        </table>
+
+        <div class="section-header">Subjects / Paper Details</div>
+        <table class="subjects-table">
+            <tr>
+                <th style="width: 150px;">Subject Code</th>
+                <th>Paper Description</th>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-1 Introduction to DBMS"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-2 Java Programming & Dynamic Webpage Design"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-3 Computer Network"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-4 Software Project Management"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-5 Numerical Analysis"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-6 Computer Laboratory and Practical Works of DBMS"></td>
+            </tr>
+            <tr>
+                <td><input type="text" class="input-field" value="COMPUTER APPLIC..."></td>
+                <td><input type="text" class="input-field" value="PAPER-7 Computer Laboratory and Practical Works of Java Programming & Dynamic Webpage Design"></td>
+            </tr>
+        </table>
+
+        <div class="stamp-area">
+            Official Stamp
+        </div>
+
+        <div class="btn-container">
+            <button class="btn" onclick="printForm()">Print Form</button>
+            <button class="btn btn-secondary" onclick="clearForm()">Clear Form</button>
+            <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+        </div>
+    </div>
+
+    <script>
+        function printForm() {
+            window.print();
+        }
+
+        function clearForm() {
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                if (input.value !== '240062650' && 
+                    input.value !== '1232440702' && 
+                    input.value !== 'KA2K24/123407072' &&
+                    !input.closest('tr').querySelector('th')?.textContent.includes('A.B.C. ID')) {
+                    input.value = '';
+                }
+            });
+        }
+
+        function exportData() {
+            const formData = {};
+            const inputs = document.querySelectorAll('.input-field');
+            
+            inputs.forEach((input, index) => {
+                const th = input.closest('tr')?.querySelector('th');
+                const label = th ? th.textContent.replace(':', '').trim() : field_${index};
+                if (input.value.trim()) {
+                    formData[label] = input.value.trim();
+                }
+            });
+
+            const subjects = [];
+            const subjectRows = document.querySelectorAll('.subjects-table tr:not(:first-child)');
+            subjectRows.forEach(row => {
+                const inputs = row.querySelectorAll('.input-field');
+                if (inputs.length >= 2 && inputs[0].value.trim() && inputs[1].value.trim()) {
+                    subjects.push({
+                        code: inputs[0].value.trim(),
+                        description: inputs[1].value.trim()
+                    });
+                }
+            });
+            
+            if (subjects.length > 0) {
+                formData.subjects = subjects;
+            }
+
+            const dataStr = JSON.stringify(formData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = exam_form_${formData['Exam Form #'] || 'data'}.json;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            alert('Form data exported successfully!');
+        }
+
+        // Auto-save functionality
+        function saveToMemory() {
+            const inputs = document.querySelectorAll('.input-field');
+            const formData = {};
+            
+            inputs.forEach((input, index) => {
+                const th = input.closest('tr')?.querySelector('th');
+                const label = th ? th.textContent.replace(':', '').trim() : field_${index};
+                formData[label] = input.value;
+            });
+            
+            // Store in memory (would typically use localStorage, but that's not supported in artifacts)
+            window.tempFormData = formData;
+        }
+
+        // Load from memory
+        function loadFromMemory() {
+            if (window.tempFormData) {
+                const inputs = document.querySelectorAll('.input-field');
+                inputs.forEach((input, index) => {
+                    const th = input.closest('tr')?.querySelector('th');
+                    const label = th ? th.textContent.replace(':', '').trim() : field_${index};
+                    if (window.tempFormData[label] !== undefined) {
+                        input.value = window.tempFormData[label];
+                    }
+                });
+            }
+        }
+
+        // Add event listeners for auto-save
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                input.addEventListener('input', saveToMemory);
+                input.addEventListener('blur', saveToMemory);
+            });
+            
+            // Load any previously saved data
+            loadFromMemory();
+        });
+
+        // Form validation
+        function validateForm() {
+            const requiredFields = [
+                'Exam Form #',
+                'Roll Number',
+                'Student Name',
+                'Father Name',
+                'Mother Name'
+            ];
+            
+            const inputs = document.querySelectorAll('.input-field');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                const th = input.closest('tr')?.querySelector('th');
+                const label = th ? th.textContent.replace(':', '').trim() : '';
+                
+                if (requiredFields.includes(label) && !input.value.trim()) {
+                    input.style.border = '2px solid red';
+                    isValid = false;
+                } else {
+                    input.style.border = 'none';
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill in all required fields (marked in red)');
+            }
+            
+            return isValid;
+        }
+
+        // Add validation on form submission
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                if (validateForm()) {
+                    saveToMemory();
+                    alert('Form data saved successfully!');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
